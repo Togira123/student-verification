@@ -28,7 +28,7 @@ client.on("messageCreate", async msg => {
         }
         if (vote_channels.includes(msg.channelId)) {
             await msg.react("747783377662378004");
-            await msg.react("747783377662378004");
+            await msg.react("758262252699779073");
         }
         if (msg.member && msg.attachments.size > 0) {
             const lastMessagesStruct = lastMessageForMember.get(msg.member.id);
