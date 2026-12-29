@@ -19,10 +19,16 @@ const MESSAGE_TIME_THRESHOLD = 1500;
 
 const MESSAGE_INFO_SIZE = 32;
 
+const vote_channels = ["747758757395562557", "758293511514226718"];
+
 client.on("messageCreate", async msg => {
     try {
-        if (!msg.inGuild() || msg.author.bot) {
+        if (!msg.inGuild() || msg.author.bot || msg.author.system) {
             return;
+        }
+        if (vote_channels.includes(msg.channelId)) {
+            await msg.react("747783377662378004");
+            await msg.react("747783377662378004");
         }
         if (msg.member && msg.attachments.size > 0) {
             const lastMessagesStruct = lastMessageForMember.get(msg.member.id);
